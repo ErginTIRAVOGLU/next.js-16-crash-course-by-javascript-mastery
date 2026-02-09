@@ -39,14 +39,16 @@ The wizard has completed a deep integration of your DevEvent project. PostHog ha
 We've built some insights and a dashboard for you to keep an eye on user behavior, based on the events we just instrumented:
 
 ### Dashboard
-- [Analytics basics](https://eu.posthog.com/project/124651/dashboard/516944)
+- Analytics basics: <POSTHOG_DASHBOARD_URL>
 
 ### Insights
-- [Explore Events Button Clicks](https://eu.posthog.com/project/124651/insights/FioNKzrS) - Tracks explore button engagement over time
-- [Event Card Clicks](https://eu.posthog.com/project/124651/insights/bRWtMn8P) - Tracks event card interactions over time
-- [Navigation Link Clicks](https://eu.posthog.com/project/124651/insights/DJ8QOG5N) - Tracks navigation patterns by link name
-- [Event Discovery Funnel](https://eu.posthog.com/project/124651/insights/BoKeGPD1) - Conversion funnel from pageview to event card click
-- [Popular Events by Clicks](https://eu.posthog.com/project/124651/insights/cFQ02HOh) - Pie chart showing which events receive the most interest
+- Explore Events Button Clicks: <POSTHOG_INSIGHT_URL_EXPLORE_EVENTS_BUTTON_CLICKS> - Tracks explore button engagement over time
+- Event Card Clicks: <POSTHOG_INSIGHT_URL_EVENT_CARD_CLICKS> - Tracks event card interactions over time
+- Navigation Link Clicks: <POSTHOG_INSIGHT_URL_NAVIGATION_LINK_CLICKS> - Tracks navigation patterns by link name
+- Event Discovery Funnel: <POSTHOG_INSIGHT_URL_EVENT_DISCOVERY_FUNNEL> - Conversion funnel from pageview to event card click
+- Popular Events by Clicks: <POSTHOG_INSIGHT_URL_POPULAR_EVENTS_BY_CLICKS> - Pie chart showing which events receive the most interest
+
+Note: Full PostHog dashboard/insight URLs (including project/insight IDs) are intentionally not committed to this repo. Store the real links in a private/internal document (e.g., team wiki or password manager note) and replace the placeholders above locally.
 
 ### Agent skill
 

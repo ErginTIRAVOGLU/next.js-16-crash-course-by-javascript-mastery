@@ -10,6 +10,8 @@ To link events to specific users, call `identify`:
 
 PostHog AI
 
+## Examples
+
 ### Web
 
 ```javascript
@@ -75,7 +77,7 @@ Thus, all past and future events made with that anonymous ID are now associated 
 
 This enables you to do things like associate events with a user from before they log in for the first time, or associate their events across different devices or platforms.
 
-Using identify in the backend
+### Using identify in the backend
 
 Although you can call `identify` using our backend SDKs, it is used most in frontends. This is because there is no concept of anonymous sessions in the backend SDKs, so calling `identify` only updates person profiles.
 
@@ -114,31 +116,31 @@ You can do that like so:
 
 PostHog AI
 
-### Web
+**Web**
 
 ```javascript
 posthog.reset()
 ```
 
-### iOS
+**iOS**
 
 ```swift
 PostHogSDK.shared.reset()
 ```
 
-### Android
+**Android**
 
 ```kotlin
 PostHog.reset()
 ```
 
-### React Native
+**React Native**
 
 ```jsx
 posthog.reset()
 ```
 
-### Dart
+**Dart**
 
 ```dart
 Posthog().reset()
@@ -168,7 +170,7 @@ See our [person properties docs](/docs/product-analytics/person-properties.md) f
 
 ### 5\. Use deep links between platforms
 
-We recommend you call `identify` [as soon as you're able](#1-call-identify-as-soon-as-youre-able), typically when a user signs up or logs in.
+We recommend you call `identify` [as soon as you're able](#1-call-identify-as-soon-as-youre-able-to), typically when a user signs up or logs in.
 
 This doesn't work if one or both platforms are unauthenticated. Some examples of such cases are:
 

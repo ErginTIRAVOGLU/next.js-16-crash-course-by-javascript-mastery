@@ -26,7 +26,12 @@ const EventCard = ({ title, image, slug, location, date, time }: Props) => {
     };
 
     return (
-        <Link href={`/events/${slug}`} id="event-card" onClick={handleEventClick}>
+        <Link
+            href={`/events/${slug}`}
+            data-testid={`event-card-${slug}`}
+            data-event-slug={slug}
+            onClick={handleEventClick}
+        >
 
             <Image src={image} alt={title} width={410} height={300} className='poster' />
 

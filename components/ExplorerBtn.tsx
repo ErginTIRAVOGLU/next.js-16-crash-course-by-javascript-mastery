@@ -9,15 +9,21 @@ const ExplorerBtn = () => {
     posthog.capture('explore_events_clicked', {
       button_location: 'homepage_hero',
     });
+
+    // Avoid nesting interactive elements; use the button to scroll to the target.
+    const target = document.getElementById('events');
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      window.location.hash = 'events';
+    }
   };
 
   return (
     <div className='flex justify-center'>
       <button type="button" id="explore-btn" className='mt-7' onClick={handleExploreClick}>
-        <a href="#events">
-          Explore DevEvents
-          <Image src="/icons/arrow-down.svg" alt="arrow down" width={24} height={24} />
-        </a>
+        Explore DevEvents
+        <Image src="/icons/arrow-down.svg" alt="arrow down" width={24} height={24} />
       </button>
     </div>
   )

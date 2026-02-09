@@ -20,6 +20,12 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Analytics (PostHog)
+
+See `posthog-setup-report.md` for the list of dashboards/insights created for this project.
+
+For security/privacy reasons, this repo does not include PostHog dashboard/insight URLs (they contain project/insight IDs). Ask a maintainer or check your team's internal documentation for the real links.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

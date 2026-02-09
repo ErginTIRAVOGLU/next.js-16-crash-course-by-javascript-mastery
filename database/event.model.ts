@@ -38,7 +38,20 @@ function slugifyTitle(title: string): string {
 }
 
 function normalizeIsoDate(value: string): string {
-  const date = new Date(value);
+  const raw = value.trim();
+
+  // Treat date-only inputs as a calendar date in UTC to avoid timezone shifts.
+  // Example: "2026-02-09" should remain "2026-02-09" regardless of server TZ.
+  const dateOnlyMatch = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  const date = dateOnlyMatch
+    ? new Date(
+        Date.UTC(
+          Number(dateOnlyMatch[1]),
+          Number(dateOnlyMatch[2]) - 1,
+          Number(dateOnlyMatch[3]),
+        ),
+      )
+    : new Date(raw);
   if (Number.isNaN(date.getTime())) {
     throw new Error(`Invalid date: "${value}"`);
   }

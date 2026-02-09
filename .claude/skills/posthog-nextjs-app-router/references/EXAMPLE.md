@@ -259,6 +259,9 @@ export async function POST(request: Request) {
     }
   });
 
+  // Flush queued events before returning to avoid drops in serverless/edge runtimes
+  await posthog.shutdown();
+
   return NextResponse.json({ success: true, user });
 }
 ```
