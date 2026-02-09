@@ -120,9 +120,7 @@ const EventSchema = new Schema<IEvent>(
       },
     },
     slug: {
-      type: String,
-      unique: true,
-      index: true,
+      type: String, 
       trim: true,
     },
     description: {

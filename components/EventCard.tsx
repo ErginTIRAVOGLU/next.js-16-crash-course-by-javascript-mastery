@@ -29,6 +29,7 @@ const EventCard = ({ title, image, slug, location, date, time }: Props) => {
         <Link
             href={`/events/${slug}`}
             data-testid={`event-card-${slug}`}
+            data-event-card
             data-event-slug={slug}
             onClick={handleEventClick}
         >
