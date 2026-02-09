@@ -28,7 +28,6 @@ const BookingSchema = new Schema<IBooking>(
       type: Schema.Types.ObjectId,
       ref: 'Event',
       required: true,
-      index: true,
     },
     email: {
       type: String,
