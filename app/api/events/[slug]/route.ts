@@ -28,13 +28,28 @@ export async function GET(_request: NextRequest, { params }: RouteContext) {
 
     await connectToDatabase();
 
-    const event = await Event.findOne({ slug });
+    const event = await Event.findOne({ slug }).lean();
 
     if (!event) {
       return NextResponse.json({ message: 'Event not found' }, { status: 404 });
     }
 
-    return NextResponse.json({ message: 'Event fetched successfully', event }, { status: 200 });
+    const eventRecord = event as unknown as Record<string, unknown> & { _id?: unknown };
+    const { _id, ...rest } = eventRecord;
+
+    // Remove mongoose version key from the payload if present.
+    delete (rest as Record<string, unknown>).__v;
+
+    return NextResponse.json(
+      {
+        message: 'Event fetched successfully',
+        event: {
+          ...rest,
+          id: typeof rest.id === 'string' ? rest.id : String(_id ?? ''),
+        },
+      },
+      { status: 200 },
+    );
   } catch (error) {
     // Avoid leaking internals; log server-side and return a safe message.
     console.error('Error fetching event by slug:', error);

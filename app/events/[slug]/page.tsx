@@ -3,6 +3,8 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { getSimilarEventsBySlug, type SimilarEvent } from '@/lib/actions/event.actions';
 import EventCard from '@/components/EventCard';
+import { Suspense } from 'react';
+import { cacheLife } from 'next/cache';
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
 
@@ -44,29 +46,50 @@ const EventTags = ({ tags }: { tags: string[] }) => {
 
 const bookings = 10;
 
+type PageProps = {
+    params: Promise<{ slug: string }>;
+};
 
-
-const EventDetailsPage = async ({ params }: { params: Promise<{ slug: string }> }) => {
+async function EventDetailsContent({ params }: PageProps) {
+    'use cache';
+    cacheLife('hours');
+    
     const { slug } = await params;
+
+    // Uncached `fetch` can trigger Next.js's blocking-route warning unless it's
+    // inside a Suspense boundary (so the page can stream).
     const request = await fetch(`${BASE_URL}/api/events/${slug}`, {
         method: 'GET',
         headers: {
             'Content-Type': 'application/json',
         },
+        cache: 'no-store',
     });
 
-    if (!request.ok) {
-        return notFound();
-    }
+    if (!request.ok) return notFound();
 
-    const data = await request.json();
-    const event = data?.event;
+    const data: unknown = await request.json();
+    const event = (data as { event?: Record<string, unknown> })?.event;
 
-    if (!event?.description) {
-        return notFound();
-    }
+    if (!event || typeof event !== 'object') return notFound();
 
-    const { description, image, overview, date, time, location, mode, agenda, audience, tags, organizer } = event;
+    const description = String(event.description ?? '');
+    if (!description) return notFound();
+
+    const image = String(event.image ?? '');
+    const overview = String(event.overview ?? '');
+    const date = String(event.date ?? '');
+    const time = String(event.time ?? '');
+    const location = String(event.location ?? '');
+    const mode = String(event.mode ?? '');
+    const audience = String(event.audience ?? '');
+    const organizer = String(event.organizer ?? '');
+    const agenda = Array.isArray(event.agenda) ? (event.agenda as string[]) : [];
+    const tags = Array.isArray(event.tags) ? (event.tags as string[]) : [];
+
+    const rawId = (event as Record<string, unknown>).id ?? (event as Record<string, unknown>)._id;
+    const eventId = typeof rawId === 'string' ? rawId : rawId ? String(rawId) : '';
+    const eventSlug = typeof event.slug === 'string' ? event.slug : slug;
 
     const similarEvents: SimilarEvent[] = await getSimilarEventsBySlug(slug);
 
@@ -110,7 +133,7 @@ const EventDetailsPage = async ({ params }: { params: Promise<{ slug: string }> 
                                 Be the first to book for this event!
                             </p>
                         )}
-                        <BookEvent />
+                        <BookEvent eventId={eventId} slug={eventSlug} />
                     </div>
                 </aside>
             </div>
@@ -125,5 +148,13 @@ const EventDetailsPage = async ({ params }: { params: Promise<{ slug: string }> 
         </section>
     )
 }
+
+const EventDetailsPage = ({ params }: PageProps) => {
+    return (
+        <Suspense fallback={null}>
+            <EventDetailsContent params={params} />
+        </Suspense>
+    );
+};
 
 export default EventDetailsPage

@@ -120,8 +120,9 @@ const EventSchema = new Schema<IEvent>(
       },
     },
     slug: {
-      type: String, 
+      type: String,
       trim: true,
+      unique: true,
     },
     description: {
       type: String,
@@ -233,8 +234,6 @@ const EventSchema = new Schema<IEvent>(
     strict: true,
   },
 );
-
-EventSchema.index({ slug: 1 }, { unique: true });
 
 EventSchema.pre('save', function () {
   // Only regenerate slug if the title changed (or on first save).
